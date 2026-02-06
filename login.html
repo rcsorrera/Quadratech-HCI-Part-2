@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Burger 'N Wings</title>
+  <link rel="icon" href="Images/Logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jaro&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #3F0713;
+      --secondary-color: #FFFAE6;
+      --accent-color: #FFD93D;
+      --dark-color: #1A0B0E;
+    }
+    
+    body {
+      background: linear-gradient(rgba(26, 11, 14, 0.9), rgba(26, 11, 14, 0.9)), 
+                  url("Images/UserBackground.jpg") center/cover fixed;
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    /* Login Card */
+    .login-card {
+      width: 100%;
+      max-width: 450px;
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    
+    .login-header {
+      background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    .login-title {
+      font-family: 'Jaro', cursive;
+      color: white;
+      font-size: 2.5rem;
+      margin: 0;
+      text-shadow: none;
+    }
+    
+    .login-body {
+      padding: 2.5rem;
+    }
+    
+    /* Form Styles */
+    .form-label {
+      color: var(--primary-color);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-control {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 0.8rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(63, 7, 19, 0.1);
+    }
+    
+    .form-text {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    /* Login Button */
+    .login-btn {
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+    
+    .login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      color: white;
+    }
+    
+    /* Links */
+    .form-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem 0;
+    }
+    
+    .form-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .form-link:hover {
+      color: var(--accent-color);
+    }
+    
+    /* Checkbox */
+    .form-check-input:checked {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+    
+    /* Home Link */
+    .home-link {
+      display: flex;
+      align-items: center;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    
+    .home-link:hover {
+      color: var(--accent-color);
+    }
+    
+    /* Register Link */
+    .register-container {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    /* Messages */
+    .login-message {
+      text-align: center;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 8px;
+      display: none;
+    }
+    
+    .login-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .login-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    /* Responsive */
+    @media (max-width: 576px) {
+      .login-card {
+        max-width: 100%;
+      }
+      .login-body {
+        padding: 2rem 1.5rem;
+      }
+      .login-title {
+        font-size: 2rem;
+      }
+      .form-links {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-header">
+      <h1 class="login-title">USER LOGIN</h1>
+    </div>
+    <div class="login-body">
+      <div id="loginMessage" class="login-message"></div>
+      <form id="loginForm">
+        <!-- Home Link -->
+        <a href="index.html" class="home-link">
+          <i class="fas fa-home me-2"></i> Back to Home
+        </a>
+        
+        <!-- Username -->
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" id="username" name="username" placeholder="Enter username here" required>
+        </div>
+        
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="password" name="password" placeholder="Enter password here" required>
+          <div class="form-text">Note: We'll never ask for or share your credentials.</div>
+        </div>
+        
+        <!-- Remember Me & Forgot Password -->
+        <div class="form-links">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="checkbox" name="checkbox">
+            <label class="form-check-label" for="checkbox">Remember me</label>
+          </div>
+          <a href="passwordreset.html" class="form-link">Forgot password?</a>
+        </div>
+        
+        <!-- Login Button -->
+        <button type="submit" class="login-btn">LOGIN</button>
+        
+        <!-- Register Link -->
+        <div class="register-container">
+          <p class="mb-0">Don't have an account? <a href="register.html" class="form-link">Register here</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('loginForm');
+      const messageDiv = document.getElementById('loginMessage');
+      
+      // Check if user is already logged in and redirect to order page
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        showMessage('You are already logged in! Redirecting to order page...', 'success');
+        setTimeout(() => {
+          window.location.href = 'order.html';
+        }, 1500);
+        return;
+      }
+      
+      // Check for remembered username
+      if (localStorage.getItem('rememberMe') === 'true') {
+        const username = localStorage.getItem('username');
+        if (username) {
+          document.getElementById('username').value = username;
+          document.getElementById('checkbox').checked = true;
+        }
+      }
+      
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const rememberMe = document.getElementById('checkbox').checked;
+        
+        // Simple validation
+        if (!username || !password) {
+          showMessage('Please enter both username and password.', 'error');
+          return;
+        }
+        
+        // Check if user exists (from registration)
+        const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+        const user = registeredUsers.find(u => u.username === username && u.password === password);
+        
+        if (user || (username && password)) { // For demo, accept any non-empty credentials
+          // Set login status
+          localStorage.setItem('isLoggedIn', 'true');
+          localStorage.setItem('username', username);
+          
+          if (rememberMe) {
+            localStorage.setItem('rememberMe', 'true');
+          } else {
+            localStorage.removeItem('rememberMe');
+          }
+          
+          showMessage('Login successful! Redirecting...', 'success');
+          
+          setTimeout(() => {
+            window.location.href = 'order.html';
+          }, 1500);
+        } else {
+          showMessage('Invalid username or password. Please try again or register.', 'error');
+        }
+      });
+      
+      function showMessage(message, type) {
+        messageDiv.textContent = message;
+        messageDiv.className = `login-message login-${type}`;
+        messageDiv.style.display = 'block';
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

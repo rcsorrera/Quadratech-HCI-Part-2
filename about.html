@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Burger 'N Wings</title>
+  <link rel="icon" href="Images/Logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jaro&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #3F0713;
+      --secondary-color: #FFFAE6;
+      --accent-color: #FFD93D;
+      --dark-color: #1A0B0E;
+    }
+
+    body {
+      background: linear-gradient(rgba(26, 11, 14, 0.9), rgba(26, 11, 14, 0.9)), 
+                  url("Images/AboutBackground.png") center/cover fixed;
+      font-family: 'Outfit', sans-serif;
+      color: #333;
+      padding-top: 80px;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: var(--primary-color) !important;
+      padding: 0.8rem 0;
+    }
+
+    .navbar-brand {
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    .brand-text {
+      font-family: 'Jaro', cursive;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      color: white;
+    }
+
+    /* NAVIGATION FIX - Added underline effects */
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+      width: 80%;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-color) !important;
+      transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+      color: var(--accent-color) !important;
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      width: 80%;
+    }
+
+    /* User Dropdown Styles */
+    .dropdown-menu {
+      background: var(--primary-color);
+      border: 2px solid var(--accent-color);
+      border-radius: 10px;
+      padding: 0.5rem 0;
+      min-width: 220px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .dropdown-item {
+      color: white !important;
+      padding: 0.75rem 1.25rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(255, 217, 61, 0.2);
+      color: var(--accent-color) !important;
+      transform: translateX(5px);
+    }
+
+    .dropdown-item i {
+      width: 20px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .dropdown-divider {
+      border-color: rgba(255, 255, 255, 0.2);
+      margin: 0.5rem 0;
+    }
+
+    /* PROFILE PICTURE IN DROPDOWN - ADDED */
+    .user-profile-pic-container {
+      text-align: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .user-profile-pic {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-color);
+      margin-bottom: 10px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .user-greeting {
+      color: var(--accent-color);
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* PROFILE PICTURE IN NAVBAR - NEW STYLES */
+    .profile-pic-nav {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-pic-nav:hover {
+      transform: scale(1.1);
+      border-color: white;
+    }
+
+    .user-icon-nav {
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .user-icon-nav:hover {
+      color: var(--accent-color);
+      transform: scale(1.1);
+    }
+
+    .user-icon-nav.logged-in {
+      color: #4CAF50;
+    }
+
+    .dropdown-item.logout {
+      color: #ff6b6b !important;
+    }
+
+    .dropdown-item.logout:hover {
+      color: #ff3838 !important;
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .nav-item.dropdown .dropdown-toggle::after {
+      display: none;
+    }
+
+    .nav-item.dropdown .nav-link {
+      padding: 0.5rem 0.5rem !important;
+    }
+
+    #icon-user:hover {
+      color: var(--accent-color) !important;
+    }
+
+    /* Make dropdown work on mobile */
+    @media (max-width: 992px) {
+      .dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        margin-top: 0.5rem;
+        width: 100%;
+      }
+      
+      .navbar-nav .dropdown-menu {
+        position: absolute;
+      }
+      .profile-pic-nav {
+        width: 35px;
+        height: 35px;
+      }
+    }
+
+    /* Page Header - NO SHADOW */
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+      padding: 2.5rem 1rem;
+      margin: 2rem auto 4rem;
+      max-width: 800px;
+      border: none;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+      animation: shine 3s infinite linear;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .page-title {
+      font-family: 'Jaro', cursive;
+      font-size: 3.5rem;
+      letter-spacing: 2px;
+      color: white;
+      position: relative;
+      z-index: 1;
+      text-shadow: none;
+    }
+
+    /* Cards */
+    .about-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.4s ease;
+      height: 100%;
+      margin-bottom: 2rem;
+      background: white;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-header-custom {
+      background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+      padding: 1.5rem;
+      border-bottom: 3px solid var(--accent-color);
+    }
+
+    .card-title-custom {
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 1rem 0;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .card-title-custom::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--accent-color);
+    }
+
+    .card-body-custom {
+      background: var(--secondary-color);
+      padding: 2rem;
+    }
+
+    .card-img-custom {
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .about-card:hover .card-img-custom {
+      transform: scale(1.05);
+    }
+
+    .card-divider {
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+      margin: 1.5rem 0;
+    }
+
+    /* Footer - VISIBLE COPYRIGHT */
+    .footer-custom {
+      background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+      margin-top: 5rem;
+      padding: 2rem 0 0;
+    }
+
+    .footer-copyright {
+      padding: 1.5rem;
+      font-size: 1rem;
+      color: white; /* Ensure text is white */
+    }
+
+    .footer-link {
+      color: var(--accent-color); /* Changed to use accent-color variable */
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 600;
+    }
+
+    .footer-link:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.8rem;
+      }
+      .brand-text {
+        font-size: 1.8rem;
+      }
+      .card-img-custom {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 70px;
+      }
+      .page-title {
+        font-size: 2.2rem;
+      }
+      .page-header {
+        margin: 1rem auto 3rem;
+        padding: 1.5rem;
+      }
+      .card-body-custom {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .page-title {
+        font-size: 1.8rem;
+      }
+      .brand-text {
+        font-size: 1.5rem;
+      }
+      .card-title-custom {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Animation for scroll */
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* CTA Button */
+    .cta-button {
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.5rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="Images/Logo.png" alt="Burger 'N Wings Logo" width="50" height="50" class="me-2">
+        <span class="brand-text">Burger 'N Wings</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="order.html">Your Order</a></li>
+          
+          <!-- User Dropdown Menu - UPDATED TO SHOW PROFILE PICTURE -->
+          <li class="nav-item dropdown" id="userDropdownContainer">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <div id="profileDisplay">
+                <!-- Profile picture or icon will be inserted here by JavaScript -->
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown" id="userDropdownMenu">
+              <!-- Dynamic content will be inserted here by JavaScript -->
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header - NO SHADOW -->
+  <header class="container">
+    <div class="page-header text-center fade-in">
+      <h1 class="page-title mb-0">ABOUT US</h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="row g-4">
+      
+      <!-- Vision Card -->
+      <div class="col-lg-6 col-md-6 fade-in">
+        <div class="about-card">
+          <div class="card-header-custom text-center">
+            <h2 class="text-white mb-0" style="font-size: 2rem;">OUR VISION</h2>
+          </div>
+          <img src="Images/FastFoodBackground.jpg" class="card-img-top card-img-custom" alt="Our Restaurant">
+          <div class="card-body-custom">
+            <h3 class="card-title-custom text-center">Welcome To Burger 'N Wings!</h3>
+            <hr class="card-divider">
+            <p class="card-text">We're on a mission to create unforgettable fast food dining experiences. As a passionate culinary team, we aspire to transcend boundaries and become a national sensation in the Philippines and an international icon. Our goal is simple yet ambitious: to bring people together and brighten everyone's day through the joy of exceptional food.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Story Card -->
+      <div class="col-lg-6 col-md-6 fade-in" style="animation-delay: 0.1s;">
+        <div class="about-card">
+          <div class="card-header-custom text-center">
+            <h2 class="text-white mb-0" style="font-size: 2rem;">OUR STORY</h2>
+          </div>
+          <img src="Images/FastFoodWorker.jpg" class="card-img-top card-img-custom" alt="Our Team">
+          <div class="card-body-custom">
+            <h3 class="card-title-custom text-center">PASSIONATE BEGINNINGS</h3>
+            <hr class="card-divider">
+            <p class="card-text">What started as a dream to create a comfort zone for everyone to share a meal has grown into something special. From humble beginnings, we've continued to expand while staying true to our roots. With unwavering commitment to quality meals and heartfelt service, we create memorable dining experiences that keep customers coming back.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Commitment Card -->
+      <div class="col-lg-6 col-md-6 fade-in" style="animation-delay: 0.2s;">
+        <div class="about-card">
+          <div class="card-header-custom text-center">
+            <h2 class="text-white mb-0" style="font-size: 2rem;">OUR COMMITMENT</h2>
+          </div>
+          <img src="Images/FastFoodEating.png" class="card-img-top card-img-custom" alt="Happy Customers">
+          <div class="card-body-custom">
+            <h3 class="card-title-custom text-center">QUALITY & SATISFACTION</h3>
+            <hr class="card-divider">
+            <p class="card-text">Excellence is our standard. We believe in quality over quantity, delighting our guests with exceptional service and dishes made with thought and care. From our kitchen to your table, we uphold the highest standards of freshness and flavor. Customer satisfaction isn't just a goal—it's our promise to every person who walks through our doors.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Community Card -->
+      <div class="col-lg-6 col-md-6 fade-in" style="animation-delay: 0.3s;">
+        <div class="about-card">
+          <div class="card-header-custom text-center">
+            <h2 class="text-white mb-0" style="font-size: 2rem;">OUR COMMUNITY</h2>
+          </div>
+          <img src="Images/FastFoodArea.jpg" class="card-img-top card-img-custom" alt="Community Gathering">
+          <div class="card-body-custom">
+            <h3 class="card-title-custom text-center">SUPPORTING TOGETHER</h3>
+            <hr class="card-divider">
+            <p class="card-text">Beyond serving great food, we're committed to our community. We owe our success to the people who support us, and they inspire us to reach greater heights. To reflect this gratitude, we provide exceptional experiences while actively supporting local initiatives that uplift and strengthen our community bonds.</p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="text-center mt-5 fade-in" style="animation-delay: 0.4s;">
+      <a href="contact.html" class="btn cta-button">
+        <i class="fas fa-phone-alt me-2"></i>Get in Touch With Us
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer - VISIBLE COPYRIGHT -->
+  <footer class="footer-custom mt-5">
+    <div class="container">
+      <div class="footer-copyright text-center">
+        <p class="mb-0">
+          <b>© 2026 Copyright <a href="index.html" class="footer-link">Burger 'N Wings</a>. All Rights Reserved.</b>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Check if user is logged in
+    function isLoggedIn() {
+        return localStorage.getItem('isLoggedIn') === 'true';
+    }
+    
+    // Get username from localStorage
+    function getUsername() {
+        return localStorage.getItem('username') || 'Guest';
+    }
+    
+    // Get profile picture from localStorage
+    function getProfilePicture() {
+        return localStorage.getItem('profilePicture') || '';
+    }
+    
+    // Update profile picture display in navbar
+    function updateProfileDisplay() {
+        const profileDisplay = document.getElementById('profileDisplay');
+        const loggedIn = isLoggedIn();
+        const profilePic = getProfilePicture();
+        
+        if (profileDisplay) {
+            if (loggedIn) {
+                // User is logged in - show profile picture or icon
+                if (profilePic) {
+                    // Show profile picture
+                    profileDisplay.innerHTML = `<img src="${profilePic}" alt="Profile" class="profile-pic-nav" title="My Profile">`;
+                } else {
+                    // Show green user icon (no profile picture uploaded)
+                    profileDisplay.innerHTML = `<i class="fas fa-user-circle user-icon-nav logged-in" title="My Profile" style="font-size: 1.8rem; color: #4CAF50;"></i>`;
+                }
+            } else {
+                // User is not logged in - show default gray icon
+                profileDisplay.innerHTML = `<i class="fas fa-user-circle user-icon-nav" title="Login/Register"></i>`;
+            }
+        }
+    }
+    
+    // Update user dropdown based on login status WITH PROFILE PICTURE
+    function updateUserDropdown() {
+        const userDropdownMenu = document.getElementById('userDropdownMenu');
+        const loggedIn = isLoggedIn();
+        const username = getUsername();
+        const profilePic = getProfilePicture();
+        
+        if (userDropdownMenu) {
+            if (loggedIn) {
+                // User is logged in - show profile options WITH PROFILE PICTURE
+                userDropdownMenu.innerHTML = `
+                    <li>
+                        <div class="user-profile-pic-container">
+                            ${profilePic ? `<img src="${profilePic}" alt="Profile" class="user-profile-pic" id="userProfilePic">` : `<i class="fas fa-user-circle fa-3x mb-2" style="color: var(--accent-color);"></i>`}
+                            <div class="user-greeting">Welcome, ${username}</div>
+                        </div>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+                    <li><a class="dropdown-item" href="editprofile.html"><i class="fas fa-edit"></i> Edit Profile</a></li>
+                    <li><a class="dropdown-item" href="passwordreset.html"><i class="fas fa-key"></i> Change Password</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item logout" href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                `;
+            } else {
+                // User is not logged in - show login/register options
+                userDropdownMenu.innerHTML = `
+                    <li><div class="user-greeting">Hello, Guest</div></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                    <li><a class="dropdown-item" href="register.html"><i class="fas fa-user-plus"></i> Register</a></li>
+                `;
+            }
+        }
+    }
+    
+    // Logout function - FIXED: Don't remove profilePicture
+    function logoutUser() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            // DO NOT remove profilePicture - keep it saved!
+            updateProfileDisplay();
+            updateUserDropdown();
+            window.location.href = 'index.html';
+        }
+        return false;
+    }
+    
+    // Initialize the dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+        // Update profile display in navbar (shows picture or green icon)
+        updateProfileDisplay();
+        
+        // Update user dropdown WITH PROFILE PICTURE
+        updateUserDropdown();
+        
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe cards for animation
+        document.querySelectorAll('.about-card').forEach(card => {
+            observer.observe(card);
+        });
+    });
+
+    // Listen for storage changes to update profile picture in real-time
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'profilePicture' || e.key === 'isLoggedIn') {
+            updateProfileDisplay();
+            updateUserDropdown();
+        }
+    });
+</script>
+</body>
+</html>

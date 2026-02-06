@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Menu | Burger 'N Wings</title>
+  <link rel="icon" href="Images/Logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jaro&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #3F0713;
+      --secondary-color: #FFFAE6;
+      --accent-color: #FFD93D;
+      --dark-color: #1A0B0E;
+    }
+    
+    body {
+      background: linear-gradient(rgba(26, 11, 14, 0.9), rgba(26, 11, 14, 0.9)), 
+                  url("Images/MenuBackground.jpg") center/cover fixed;
+      font-family: 'Outfit', sans-serif;
+      color: #333;
+      padding-top: 80px;
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Navigation */
+    .navbar {
+      background: var(--primary-color) !important;
+      padding: 0.8rem 0;
+      animation: slideDown 0.5s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .navbar-brand {
+      transition: transform 0.3s ease;
+    }
+    
+    .navbar-brand:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+    
+    .brand-text {
+      font-family: 'Jaro', cursive;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      color: white;
+    }
+    
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after {
+      width: 80%;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent-color) !important;
+      transform: translateY(-2px);
+    }
+    
+    .nav-link.active {
+      color: var(--accent-color) !important;
+      font-weight: 600;
+    }
+    
+    .nav-link.active::after {
+      width: 80%;
+    }
+    
+    /* User Dropdown Styles - FIXED COLOR */
+    .dropdown-menu {
+      background: var(--primary-color);
+      border: 2px solid var(--accent-color);
+      border-radius: 10px;
+      padding: 0.5rem 0;
+      min-width: 220px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .dropdown-item {
+      color: white !important;
+      padding: 0.75rem 1.25rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .dropdown-item:hover {
+      background: rgba(255, 217, 61, 0.2);
+      color: var(--accent-color) !important;
+      transform: translateX(5px);
+    }
+    
+    .dropdown-item i {
+      width: 20px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+    
+    .dropdown-divider {
+      border-color: rgba(255, 255, 255, 0.2);
+      margin: 0.5rem 0;
+    }
+
+    /* PROFILE PICTURE IN DROPDOWN - ADDED */
+    .user-profile-pic-container {
+      text-align: center;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .user-profile-pic {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-color);
+      margin-bottom: 10px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .user-greeting {
+      color: var(--accent-color);
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* PROFILE PICTURE IN NAVBAR - NEW STYLES */
+    .profile-pic-nav {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-pic-nav:hover {
+      transform: scale(1.1);
+      border-color: white;
+    }
+
+    .user-icon-nav {
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .user-icon-nav:hover {
+      color: var(--accent-color);
+      transform: scale(1.1);
+    }
+
+    .user-icon-nav.logged-in {
+      color: #4CAF50;
+    }
+    
+    .dropdown-item.logout {
+      color: #ff6b6b !important;
+    }
+    
+    .dropdown-item.logout:hover {
+      color: #ff3838 !important;
+      background: rgba(255, 107, 107, 0.1);
+    }
+    
+    .nav-item.dropdown .dropdown-toggle::after {
+      display: none;
+    }
+    
+    .nav-item.dropdown .nav-link {
+      padding: 0.5rem 0.5rem !important;
+    }
+    
+    #icon-user:hover {
+      color: var(--accent-color) !important;
+    }
+    
+    /* Make dropdown work on mobile */
+    @media (max-width: 992px) {
+      .dropdown-menu {
+        position: static !important;
+        transform: none !important;
+        margin-top: 0.5rem;
+        width: 100%;
+      }
+      
+      .navbar-nav .dropdown-menu {
+        position: absolute;
+      }
+      .profile-pic-nav {
+        width: 35px;
+        height: 35px;
+      }
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+      padding: 2.5rem 1rem;
+      margin: 2rem auto 4rem;
+      max-width: 800px;
+      border: none;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+      animation: shine 3s infinite linear;
+    }
+    
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+    
+    .page-title {
+      font-family: 'Jaro', cursive;
+      font-size: 3.5rem;
+      letter-spacing: 2px;
+      color: white;
+      position: relative;
+      z-index: 1;
+      text-shadow: none;
+    }
+    
+    /* Menu Cards - FIXED HEIGHT */
+    .menu-card-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .menu-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      background: white;
+      opacity: 0;
+      transform: translateY(20px);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .menu-card.animated {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .menu-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .card-header-custom {
+      background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+      padding: 1.5rem;
+      border-bottom: 3px solid var(--accent-color);
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .card-header-custom h2 {
+      color: white;
+      font-size: 1.5rem;
+      margin: 0;
+      text-align: center;
+      line-height: 1.3;
+    }
+    
+    .card-img-container {
+      height: 250px;
+      overflow: hidden;
+    }
+    
+    .card-img-custom {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .menu-card:hover .card-img-custom {
+      transform: scale(1.05);
+    }
+    
+    .card-body-custom {
+      background: var(--secondary-color);
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .card-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .price-tag {
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 0.5rem 0 1rem 0;
+      text-align: center;
+    }
+    
+    .card-description {
+      flex: 1;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      min-height: 120px;
+    }
+    
+    .card-description p {
+      margin: 0;
+      width: 100%;
+    }
+    
+    /* Order Now Button for Each Card - FIXED POSITION */
+    .card-order-btn {
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      width: 100%;
+      font-size: 1rem;
+      margin-top: auto;
+    }
+    
+    .card-order-btn:hover:not(:disabled) {
+      background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .card-order-btn:disabled {
+      background: #666;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    
+    /* View Cart Button */
+    .view-cart-btn {
+      background: var(--accent-color);
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-family: 'Jaro', cursive;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 3rem;
+    }
+    
+    .view-cart-btn:hover {
+      background: var(--primary-color);
+      color: var(--accent-color);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Login Required Modal */
+    .login-required-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .login-modal-content {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      animation: modalFadeIn 0.3s ease-out;
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    .login-modal-icon {
+      font-size: 4rem;
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+    
+    .login-modal-title {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      font-family: 'Jaro', cursive;
+    }
+    
+    .login-modal-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    
+    .modal-btn {
+      padding: 0.8rem 2rem;
+      border-radius: 25px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .modal-btn-primary {
+      background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+      color: white;
+    }
+    
+    .modal-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .modal-btn-secondary {
+      background: var(--secondary-color);
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+    
+    .modal-btn-secondary:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    /* Success Notification */
+    .cart-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 10000;
+      min-width: 300px;
+      background: white;
+      border-left: 5px solid var(--accent-color);
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateX(100px);
+      transition: all 0.3s ease-out;
+    }
+    
+    .notification-content {
+      display: flex;
+      align-items: center;
+    }
+    
+    .notification-icon {
+      font-size: 2rem;
+      color: #28a745;
+      margin-right: 15px;
+    }
+    
+    .notification-text {
+      flex: 1;
+    }
+    
+    .notification-title {
+      font-weight: 700;
+      color: #155724;
+      margin-bottom: 5px;
+    }
+    
+    .notification-message {
+      font-size: 0.9rem;
+      color: #155724;
+    }
+    
+    /* Login Warning Notification */
+    .login-warning-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      z-index: 10000;
+      min-width: 350px;
+      background: white;
+      border-left: 5px solid #ffc107;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateX(100px);
+      transition: all 0.3s ease-out;
+    }
+    
+    .warning-icon {
+      font-size: 2rem;
+      color: #ffc107;
+      margin-right: 15px;
+    }
+    
+    .warning-title {
+      font-weight: 700;
+      color: #856404;
+      margin-bottom: 5px;
+    }
+    
+    .warning-message {
+      font-size: 0.9rem;
+      color: #856404;
+      margin-bottom: 10px;
+    }
+    
+    .warning-action {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .warning-btn {
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .warning-btn-login {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    .warning-btn-login:hover {
+      background: var(--accent-color);
+      color: var(--primary-color);
+    }
+    
+    .warning-btn-cart {
+      background: var(--secondary-color);
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+    }
+    
+    .warning-btn-cart:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+    
+    /* Footer */
+    .footer-custom {
+      background: linear-gradient(to right, var(--dark-color), var(--primary-color));
+      margin-top: 5rem;
+      padding: 2rem 0 0;
+    }
+    
+    .footer-copyright {
+      padding: 1.5rem;
+      font-size: 1rem;
+      color: white;
+      text-align: center;
+    }
+    
+    .footer-link {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .footer-link:hover {
+      color: white;
+      text-decoration: underline;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .page-title {
+        font-size: 2.8rem;
+      }
+      .brand-text {
+        font-size: 1.8rem;
+      }
+      .card-img-container {
+        height: 220px;
+      }
+      .card-description {
+        min-height: 100px;
+      }
+      .cart-notification,
+      .login-warning-notification {
+        min-width: 280px;
+        right: 10px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding-top: 70px;
+      }
+      .page-title {
+        font-size: 2.2rem;
+      }
+      .page-header {
+        margin: 1rem auto 3rem;
+        padding: 1.5rem;
+      }
+      .card-body-custom {
+        padding: 1.2rem;
+      }
+      .card-header-custom {
+        min-height: 70px;
+        padding: 1rem;
+      }
+      .card-header-custom h2 {
+        font-size: 1.3rem;
+      }
+      .login-modal-content {
+        padding: 2rem;
+      }
+      .cart-notification,
+      .login-warning-notification {
+        min-width: 250px;
+        top: 80px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .page-title {
+        font-size: 1.8rem;
+      }
+      .brand-text {
+        font-size: 1.5rem;
+      }
+      .price-tag {
+        font-size: 1.5rem;
+      }
+      .card-order-btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+      }
+      .card-description {
+        min-height: 80px;
+        font-size: 0.95rem;
+      }
+      .login-modal-buttons {
+        flex-direction: column;
+      }
+      .cart-notification,
+      .login-warning-notification {
+        min-width: 90%;
+        left: 5%;
+        right: 5%;
+        top: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="Images/Logo.png" alt="Burger 'N Wings Logo" width="50" height="50" class="me-2">
+        <span class="brand-text">Burger 'N Wings</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="order.html">Your Order</a></li>
+          
+          <!-- User Dropdown Menu - UPDATED TO SHOW PROFILE PICTURE -->
+          <li class="nav-item dropdown" id="userDropdownContainer">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <div id="profileDisplay">
+                <!-- Profile picture or icon will be inserted here by JavaScript -->
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown" id="userDropdownMenu">
+              <!-- Dynamic content will be inserted here by JavaScript -->
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="container">
+    <div class="page-header text-center">
+      <h1 class="page-title mb-0">OUR MENU</h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="row g-4" id="menuItems">
+      <!-- Item 1 - 'N BURGER (Added back) -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>'N BURGER</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/ChorizoBurger.jpg" class="card-img-custom" alt="N Burger">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 159.00</div>
+                <div class="card-description">
+                  <p>A juicy, perfectly grilled burger packed with classic flavors and a satisfying bite. Simple, bold, and always delicious.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('N Burger', 159.00, 'Images/ChorizoBurger.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 2 - 'N DELUXE KING BURGER (Added back) -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>'N DELUXE KING BURGER</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/DELUXE KING BURGER.jpg" class="card-img-custom" alt="Deluxe King Burger">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 299.00</div>
+                <div class="card-description">
+                  <p>A premium burger stacked with rich, savory ingredients fit for a king. Every bite delivers ultimate indulgence.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('N Deluxe King Burger', 299.00, 'Images/DELUXE KING BURGER.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 3 - 'N SMOKEY BURGER (Added back) -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>'N SMOKEY BURGER</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/BURGERSAUR.jpg" class="card-img-custom" alt="Smokey Burger">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 249.00</div>
+                <div class="card-description">
+                  <p>Infused with deep smoky flavors, this burger offers a bold and mouthwatering experience. Perfect for smoke lovers.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('N Smokey Burger', 249.00, 'Images/BURGERSAUR.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 4 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>THE CLASSIC 'N WINGS</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/THE CLASSIC 'N WINGS.jpg" class="card-img-custom" alt="Classic Wings">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 189.00</div>
+                <div class="card-description">
+                  <p>Crispy, golden wings seasoned to perfection for that timeless taste. A true crowd favorite.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('The Classic N Wings', 189.00, 'Images/THE CLASSIC \'N WINGS.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 5 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>GRILLED 'N WINGS</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/GRILLED 'N WINGS.jpg" class="card-img-custom" alt="Grilled Wings">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 199.00</div>
+                <div class="card-description">
+                  <p>Tender wings grilled for a smoky, juicy finish with a hint of char. Light yet full of flavor.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('Grilled N Wings', 199.00, 'Images/GRILLED \'N WINGS.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 6 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>BUFFALO 'N WINGS</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/'N BUFFALO WINGS.jpg" class="card-img-custom" alt="Buffalo Wings">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 229.00</div>
+                <div class="card-description">
+                  <p>Tossed in tangy buffalo sauce, these wings deliver the perfect balance of heat and zest. A spicy classic.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('Buffalo N Wings', 229.00, 'Images/\'N BUFFALO WINGS.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 7 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>KOREAN STYLE 'N WINGS</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/KOREAN STYLE 'N WINGS.jpg" class="card-img-custom" alt="Korean Wings">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 259.00</div>
+                <div class="card-description">
+                  <p>Coated in a sweet, savory, and slightly spicy Korean-inspired glaze. Bold flavors in every bite.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('Korean Style N Wings', 259.00, 'Images/KOREAN STYLE \'N WINGS.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 8 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>FIERY 'N BURGER</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/FIERY 'N BURGER.jpg" class="card-img-custom" alt="Fiery Burger">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 219.00</div>
+                <div class="card-description">
+                  <p>A burger made for heat seekers, packed with spicy flavors that ignite your taste buds. Hot, bold, and unforgettable.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('Fiery N Burger', 219.00, 'Images/FIERY \'N BURGER.jpg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Item 9 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="menu-card-container">
+          <div class="menu-card animated">
+            <div class="card-header-custom">
+              <h2>SPICY BUFFALO 'N WINGS</h2>
+            </div>
+            <div class="card-img-container">
+              <img src="Images/AdoboWings.jpeg" class="card-img-custom" alt="Spicy Buffalo Wings">
+            </div>
+            <div class="card-body-custom">
+              <div class="card-content">
+                <div class="price-tag">PHP 249.00</div>
+                <div class="card-description">
+                  <p>Extra spicy buffalo wings that bring intense heat with every bite. Not for the faint of heart.</p>
+                </div>
+              </div>
+              <button class="card-order-btn" onclick="addToCart('Spicy Buffalo N Wings', 249.00, 'Images/AdoboWings.jpeg')">
+                <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- View Cart Button -->
+    <div class="text-center">
+      <a href="order.html" class="view-cart-btn">
+        <i class="fas fa-shopping-bag me-2"></i> VIEW CART
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="footer-copyright text-center">
+        <p class="mb-0">
+          <b>© 2026 Copyright <a href="index.html" class="footer-link">Burger 'N Wings</a>. All Rights Reserved.</b>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+    <!-- JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Check if user is logged in
+    function isLoggedIn() {
+        return localStorage.getItem('isLoggedIn') === 'true';
+    }
+    
+    // Get username from localStorage
+    function getUsername() {
+        return localStorage.getItem('username') || 'Guest';
+    }
+    
+    // Get profile picture from localStorage
+    function getProfilePicture() {
+        return localStorage.getItem('profilePicture') || '';
+    }
+    
+    // Update profile picture display in navbar
+    function updateProfileDisplay() {
+        const profileDisplay = document.getElementById('profileDisplay');
+        const loggedIn = isLoggedIn();
+        const profilePic = getProfilePicture();
+        
+        if (profileDisplay) {
+            if (loggedIn) {
+                // User is logged in - show profile picture or icon
+                if (profilePic) {
+                    // Show profile picture
+                    profileDisplay.innerHTML = `<img src="${profilePic}" alt="Profile" class="profile-pic-nav" title="My Profile">`;
+                } else {
+                    // Show green user icon (no profile picture uploaded)
+                    profileDisplay.innerHTML = `<i class="fas fa-user-circle user-icon-nav logged-in" title="My Profile" style="font-size: 1.8rem; color: #4CAF50;"></i>`;
+                }
+            } else {
+                // User is not logged in - show default gray icon
+                profileDisplay.innerHTML = `<i class="fas fa-user-circle user-icon-nav" title="Login/Register"></i>`;
+            }
+        }
+    }
+    
+    // Update user dropdown based on login status WITH PROFILE PICTURE
+    function updateUserDropdown() {
+        const userDropdownMenu = document.getElementById('userDropdownMenu');
+        const loggedIn = isLoggedIn();
+        const username = getUsername();
+        const profilePic = getProfilePicture();
+        
+        if (userDropdownMenu) {
+            if (loggedIn) {
+                // User is logged in - show profile options WITH PROFILE PICTURE
+                userDropdownMenu.innerHTML = `
+                    <li>
+                        <div class="user-profile-pic-container">
+                            ${profilePic ? `<img src="${profilePic}" alt="Profile" class="user-profile-pic" id="userProfilePic">` : `<i class="fas fa-user-circle fa-3x mb-2" style="color: var(--accent-color);"></i>`}
+                            <div class="user-greeting">Welcome, ${username}</div>
+                        </div>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+                    <li><a class="dropdown-item" href="editprofile.html"><i class="fas fa-edit"></i> Edit Profile</a></li>
+                    <li><a class="dropdown-item" href="passwordreset.html"><i class="fas fa-key"></i> Change Password</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item logout" href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                `;
+            } else {
+                // User is not logged in - show login/register options
+                userDropdownMenu.innerHTML = `
+                    <li><div class="user-greeting">Hello, Guest</div></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                    <li><a class="dropdown-item" href="register.html"><i class="fas fa-user-plus"></i> Register</a></li>
+                `;
+            }
+        }
+    }
+    
+    // Logout function - FIXED: Don't remove profilePicture
+    function logoutUser() {
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            // DO NOT remove profilePicture - keep it saved!
+            updateProfileDisplay();
+            updateUserDropdown();
+            window.location.href = 'index.html';
+        }
+        return false;
+    }
+    
+    // Show login required modal
+    function showLoginModal() {
+        const modal = document.getElementById('loginRequiredModal');
+        modal.style.display = 'flex';
+    }
+    
+    // Close login modal
+    function closeLoginModal() {
+        const modal = document.getElementById('loginRequiredModal');
+        modal.style.display = 'none';
+    }
+    
+    // Go to login page
+    function goToLogin() {
+        window.location.href = 'login.html';
+    }
+    
+    // Add item to cart WITHOUT login check
+    function addToCart(productName, price, imageUrl) {
+        // Get current cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('currentOrder')) || { items: [] };
+        
+        // Check if item already exists in cart
+        const existingItem = cart.items.find(item => item.name === productName);
+        
+        if (existingItem) {
+            // Increase quantity
+            existingItem.quantity += 1;
+        } else {
+            // Add new item
+            cart.items.push({
+                name: productName,
+                price: price,
+                image: imageUrl,
+                quantity: 1
+            });
+        }
+        
+        // Save cart to localStorage
+        localStorage.setItem('currentOrder', JSON.stringify(cart));
+        
+        // Show success notification
+        showCartNotification(productName);
+        
+        // Show login warning if not logged in
+        if (!isLoggedIn()) {
+            setTimeout(() => {
+                showLoginWarningNotification(productName);
+            }, 500);
+        }
+        
+        return true;
+    }
+    
+    // Show cart notification
+    function showCartNotification(productName) {
+        // Remove any existing notifications
+        const existingNotifications = document.querySelectorAll('.cart-notification, .login-warning-notification');
+        existingNotifications.forEach(notif => notif.remove());
+        
+        // Create success notification element
+        const notification = document.createElement('div');
+        notification.className = 'cart-notification';
+        notification.innerHTML = `
+            <div class="notification-content">
+                <i class="fas fa-check-circle notification-icon"></i>
+                <div class="notification-text">
+                    <div class="notification-title">Added to Cart!</div>
+                    <div class="notification-message">${productName} has been added to your cart.</div>
+                </div>
+            </div>
+        `;
+        
+        // Add to body
+        document.body.appendChild(notification);
+        
+        // Animate in
+        setTimeout(() => {
+            notification.style.opacity = '1';
+            notification.style.transform = 'translateX(0)';
+        }, 10);
+        
+        // Make notification follow when scrolling
+        let lastScrollTop = 0;
+        const notificationOffset = 100; // Distance from top
+        
+        function updateNotificationPosition() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Update notification position based on scroll
+            notification.style.top = `${notificationOffset + scrollTop}px`;
+            lastScrollTop = scrollTop;
+        }
+        
+        // Add scroll listener
+        window.addEventListener('scroll', updateNotificationPosition);
+        
+        // Set initial position
+        updateNotificationPosition();
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(100px)';
+            
+            // Remove scroll listener
+            window.removeEventListener('scroll', updateNotificationPosition);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 300);
+        }, 3000);
+    }
+    
+    // Show login warning notification
+    function showLoginWarningNotification(productName) {
+        // Remove any existing notifications first
+        const existingNotifications = document.querySelectorAll('.login-warning-notification');
+        existingNotifications.forEach(notif => notif.remove());
+        
+        // Create warning notification element
+        const warning = document.createElement('div');
+        warning.className = 'login-warning-notification';
+        warning.innerHTML = `
+            <div class="notification-content">
+                <i class="fas fa-exclamation-triangle warning-icon"></i>
+                <div class="notification-text">
+                    <div class="warning-title">Not Logged In</div>
+                    <div class="warning-message">You're adding items as a guest. Login to save your cart and complete your order.</div>
+                    <div class="warning-action">
+                        <button class="warning-btn warning-btn-login" onclick="goToLoginPage()">
+                            <i class="fas fa-sign-in-alt"></i> Login Now
+                        </button>
+                        <button class="warning-btn warning-btn-cart" onclick="goToCart()">
+                            <i class="fas fa-shopping-cart"></i> View Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Add to body
+        document.body.appendChild(warning);
+        
+        // Animate in after cart notification disappears
+        setTimeout(() => {
+            warning.style.opacity = '1';
+            warning.style.transform = 'translateX(0)';
+            
+            // Make warning notification follow when scrolling
+            let lastScrollTop = 0;
+            const warningOffset = 100; // Distance from top
+            
+            function updateWarningPosition() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                // Update warning position based on scroll
+                warning.style.top = `${warningOffset + scrollTop}px`;
+                lastScrollTop = scrollTop;
+            }
+            
+            // Add scroll listener
+            window.addEventListener('scroll', updateWarningPosition);
+            
+            // Set initial position
+            updateWarningPosition();
+            
+            // Remove after 8 seconds
+            setTimeout(() => {
+                warning.style.opacity = '0';
+                warning.style.transform = 'translateX(100px)';
+                
+                // Remove scroll listener
+                window.removeEventListener('scroll', updateWarningPosition);
+                
+                setTimeout(() => {
+                    if (warning.parentNode) {
+                        warning.remove();
+                    }
+                }, 300);
+            }, 8000);
+        }, 3500);
+    }
+    
+    // Go to login page
+    function goToLoginPage() {
+        window.location.href = 'login.html';
+    }
+    
+    // Go to cart/order page
+    function goToCart() {
+        window.location.href = 'order.html';
+    }
+    
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+        // Update profile display in navbar (shows picture or green icon)
+        updateProfileDisplay();
+        
+        // Update user dropdown WITH PROFILE PICTURE
+        updateUserDropdown();
+        
+        // Staggered animation for menu cards
+        const menuCards = document.querySelectorAll('.menu-card');
+        menuCards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add('animated');
+            }, index * 100);
+        });
+        
+        // Update order buttons based on login status
+        const orderButtons = document.querySelectorAll('.card-order-btn');
+        orderButtons.forEach(button => {
+            button.title = 'Add to cart';
+        });
+    });
+    
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+        const modal = document.getElementById('loginRequiredModal');
+        if (event.target === modal) {
+            closeLoginModal();
+        }
+    });
+
+    // Listen for storage changes to update profile picture in real-time
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'profilePicture' || e.key === 'isLoggedIn') {
+            updateProfileDisplay();
+            updateUserDropdown();
+        }
+    });
+</script>
+</body>
+</html>
